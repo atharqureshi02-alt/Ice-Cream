@@ -9,7 +9,6 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <style>
-        /* --- CSS RESET & VARIABLES --- */
         * {
             margin: 0;
             padding: 0;
@@ -17,53 +16,46 @@
         }
         
         :root {
-            /* Warm Studio Chocolate Background Glow Palette */
-            --bg-gradient: radial-gradient(circle at 65% 45%, #502e1e 0%, #20100a 65%, #130805 100%);
-            --bg-solid: #1b0d08;
-            --chocolate-dark: #23120b;
-            --chocolate-gloss: #422417;
+            --bg-gradient: radial-gradient(circle at 75% 45%, #4e2b1c 0%, #1c0e09 60%, #0f0704 100%);
+            --bg-solid: #150a06;
             --cream-light: #f5ebe6;
             --cream-muted: #ba9e93;
-            --gold-accent: #cca085;
             --font-serif: 'DM Serif Display', serif;
             --font-sans: 'Inter', sans-serif;
         }
 
-        html {
-            scroll-behavior: smooth;
+        html, body {
+            height: 100%;
             font-family: var(--font-sans);
             background-color: var(--bg-solid);
             color: var(--cream-light);
-            overflow-x: hidden;
+            overflow: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* --- STICKY NAVIGATION (Clean, Minimalist Layout) --- */
         header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 2rem 8%;
+            padding: 2.5rem 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 100;
-            background: linear-gradient(to bottom, rgba(19, 8, 5, 0.9) 0%, rgba(19, 8, 5, 0) 100%);
         }
 
         .logo {
             font-family: var(--font-serif);
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--cream-light);
             text-decoration: none;
-            letter-spacing: -0.5px;
         }
 
         nav {
             display: flex;
             align-items: center;
-            gap: 3rem;
+            gap: 3.5rem;
         }
 
         nav a {
@@ -73,35 +65,33 @@
             font-weight: 500;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            transition: color 0.3s ease;
             position: relative;
-            padding-bottom: 4px;
+            padding-bottom: 6px;
         }
 
-        nav a:hover, nav a.active {
+        nav a.active {
             color: var(--cream-light);
         }
 
-        /* Active link indicator line matching the reference dashboard style */
         nav a.active::after {
             content: '';
             position: absolute;
             bottom: 0;
             left: 0;
-            width: 25px;
+            width: 30px;
             height: 2px;
-            background-color: var(--gold-accent);
+            background-color: var(--cream-light);
         }
 
-        /* --- HERO SPLIT SECTION --- */
         .hero {
-            min-height: 100vh;
+            height: 100vh;
+            width: 100%;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             padding: 0 8%;
-            position: relative;
             background: var(--bg-gradient);
-            padding-top: 80px;
+            position: relative;
         }
 
         .hero-content {
@@ -111,7 +101,7 @@
 
         .hero-content h1 {
             font-family: var(--font-serif);
-            font-size: 4.8rem;
+            font-size: 5rem;
             line-height: 1.05;
             margin-bottom: 1.8rem;
             color: var(--cream-light);
@@ -122,9 +112,8 @@
             font-size: 1.05rem;
             color: var(--cream-muted);
             line-height: 1.7;
-            margin-bottom: 2.8rem;
+            margin-bottom: 3rem;
             font-weight: 300;
-            max-width: 480px;
         }
 
         .cta-btn {
@@ -137,164 +126,60 @@
             letter-spacing: 1.5px;
             text-transform: uppercase;
             font-size: 0.85rem;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            border: 1.5px solid rgba(245, 235, 230, 0.3);
-            border-radius: 4px;
+            border: 1.5px solid rgba(245, 235, 230, 0.25);
+            transition: all 0.3s ease;
         }
 
         .cta-btn:hover {
             background-color: var(--cream-light);
             color: var(--bg-solid);
-            border-color: var(--cream-light);
-            transform: translateY(-2px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
         }
 
-        /* --- PREMIUM HANDCRAFTED POPSICLE IMAGE & ANIMATION --- */
         .hero-visual {
-            position: absolute;
-            right: 8%;
-            top: 0;
-            width: 500px;
             height: 100vh;
+            width: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-        }
-
-        .visual-stage {
             position: relative;
-            width: 300px;
-            height: 500px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
         }
 
-        /* Continuous Ribbon Drip falling from screen top */
-        .syrup-fall {
+        .icecream-container {
+            position: relative;
+            width: 350px;
+            height: 550px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* The falling syrup line from your photo */
+        .syrup-line {
             position: absolute;
             top: -100vh;
             left: 50%;
             transform: translateX(-50%);
-            width: 4px;
-            height: 100vh;
-            background: linear-gradient(to right, #1d0a04, #3a190c, #130501);
+            width: 3px;
+            height: 110vh;
+            background: linear-gradient(to right, #1b0903, #4a2313, #110501);
             z-index: 5;
-            box-shadow: 0 0 8px rgba(0,0,0,0.5);
-            animation: fluidStream 4s infinite ease-in-out;
         }
 
-        /* Pure CSS Rendered Gourmet Popsicle Bar */
-        .icecream-bar {
-            position: relative;
-            width: 170px;
-            height: 310px;
-            background: linear-gradient(145deg, #381d12 0%, #1c0b05 100%);
-            border-radius: 85px 85px 25px 25px;
-            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.7),
-                        inset -12px -12px 24px rgba(0,0,0,0.5),
-                        inset 6px 6px 18px rgba(255,255,255,0.04);
-            margin-top: 60px;
-            overflow: visible;
+        /* THE ACTUAL IMAGE LINK FROM YOUR REPOSITORY */
+        .real-icecream-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            z-index: 4;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.7));
         }
 
-        /* Crispy Almond/Nut Pieces Texturing Overlay */
-        .icecream-bar::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 85px 85px 25px 25px;
-            background-image: 
-                radial-gradient(circle at 25% 35%, #bf9275 0%, transparent 6px),
-                radial-gradient(circle at 75% 20%, #8c5d41 0%, transparent 5px),
-                radial-gradient(circle at 45% 55%, #bf9275 0%, transparent 7px),
-                radial-gradient(circle at 80% 70%, #d9b49b 0%, transparent 4px),
-                radial-gradient(circle at 30% 75%, #8c5d41 0%, transparent 6px),
-                radial-gradient(circle at 60% 40%, #bf9275 0%, transparent 5px);
-            opacity: 0.55;
-            mix-blend-mode: overlay;
-        }
-
-        /* Glistening Thick Melted Coating Layer on upper half */
-        .melted-coating {
-            position: absolute;
-            top: -2px;
-            left: -1px;
-            width: 172px;
-            height: 160px;
-            background: linear-gradient(180deg, #3d1b0e 0%, #210c05 100%);
-            border-radius: 86px 86px 40px 40px;
-            z-index: 6;
-            box-shadow: 0 12px 25px rgba(0,0,0,0.5), inset 0 4px 8px rgba(255,255,255,0.12);
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
-        }
-
-        /* Glossy Syrup Drips Creeping Down */
-        .drip-node {
-            position: absolute;
-            background: #210c05;
-            border-radius: 50%;
-            box-shadow: inset -2px -4px 6px rgba(0,0,0,0.4), 0 6px 10px rgba(0,0,0,0.3);
-        }
-        .dn-1 { bottom: -25px; left: 18px; width: 36px; height: 45px; border-radius: 0 0 18px 18px; }
-        .dn-2 { bottom: -45px; left: 50px; width: 32px; height: 65px; border-radius: 0 0 16px 16px; background: linear-gradient(to bottom, #210c05, #170702); }
-        .dn-3 { bottom: -15px; left: 80px; width: 40px; height: 35px; }
-        .dn-4 { bottom: -35px; left: 115px; width: 34px; height: 55px; border-radius: 0 0 17px 17px; }
-
-        /* Real Wooden Stick Accent */
-        .wooden-stick {
-            width: 30px;
-            height: 100px;
-            background: linear-gradient(to right, #cfaf88 0%, #ba956a 100%);
-            border-radius: 0 0 15px 15px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.5), inset 2px 0 5px rgba(255,255,255,0.2);
-            z-index: 1;
-        }
-
-        /* Light Reflection Fluidity Animation */
-        @keyframes fluidStream {
-            0%, 100% { width: 4px; opacity: 0.9; }
-            50% { width: 6px; opacity: 1; }
-        }
-
-        /* --- LOWER SHOWCASE CARD GRID (Asymmetrical Structure from Image 1) --- */
-        .showcase {
-            padding: 8rem 8%;
-            background-color: #160a06;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 4rem;
-            border-top: 1px solid rgba(204, 160, 133, 0.05);
-        }
-
-        .showcase-card {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .showcase-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.8rem;
-            color: var(--cream-light);
-            margin-bottom: 1rem;
-            font-weight: 400;
-        }
-
-        .showcase-card p {
-            font-size: 0.95rem;
-            color: var(--cream-muted);
-            line-height: 1.6;
-            font-weight: 300;
-        }
-
-        /* --- RESPONSIVE ADAPTABILITY --- */
         @media (max-width: 1024px) {
-            .hero { flex-direction: column-reverse; justify-content: center; padding-top: 140px; text-align: center; }
+            body { overflow-y: auto; }
+            .hero { flex-direction: column-reverse; height: auto; padding: 140px 8% 60px 8%; }
+            .hero-content { text-align: center; margin-top: 2rem; }
             .hero-content h1 { font-size: 3.5rem; }
-            .hero-content p { max-width: 100%; }
-            .hero-visual { position: relative; right: auto; top: auto; height: 480px; width: 100%; }
-            .showcase { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 8%; }
+            .hero-visual { width: 100%; height: 450px; }
+            .syrup-line { display: none; }
         }
     </style>
 </head>
@@ -318,35 +203,10 @@
         </div>
 
         <div class="hero-visual">
-            <div class="visual-stage">
-                <div class="syrup-fall"></div>
-                
-                <div class="icecream-bar">
-                    <div class="melted-coating">
-                        <div class="drip-node dn-1"></div>
-                        <div class="drip-node dn-2"></div>
-                        <div class="drip-node dn-3"></div>
-                        <div class="drip-node dn-4"></div>
-                    </div>
-                </div>
-                
-                <div class="wooden-stick"></div>
+            <div class="icecream-container">
+                <div class="syrup-line"></div>
+                <img src="icecream.png" alt="Chocolate Ice Cream" class="real-icecream-image">
             </div>
-        </div>
-    </section>
-
-    <section class="showcase">
-        <div class="showcase-card">
-            <h3>Our Belgian Cocoa</h3>
-            <p>Made with 85% single-origin Belgian cocoa, creating an unparalleled rich depth and intense chocolate sensory profile.</p>
-        </div>
-        <div class="showcase-card">
-            <h3>Velvet Texture</h3>
-            <p>Our slow-churning process ensures a velvet-smooth mouthfeel with absolutely no crystallization, keeping every bite premium.</p>
-        </div>
-        <div class="showcase-card">
-            <h3>Craftsmanship</h3>
-            <p>Each batch is artisan-dipped to order to create the perfect glistening finish and immediate crisp outer shell snap.</p>
         </div>
     </section>
 
